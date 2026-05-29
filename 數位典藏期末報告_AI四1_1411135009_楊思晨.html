@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人之島的記憶 ─ 蘭嶼自然與達悟文化數位典藏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean:#0b3d4f;        /* 深海藍綠 */
+    --ocean-2:#11586e;
+    --teal:#1d8a9e;
+    --foam:#bfe3e0;
+    --sand:#e9dcc3;
+    --sand-deep:#cdb98f;
+    --coral:#d9683a;        /* 飛魚／珊瑚暖橘 */
+    --coral-deep:#b34f28;
+    --ink:#10262c;
+    --paper:#f6f1e7;
+    --leaf:#3f7d5a;         /* 植物綠 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Noto Sans TC',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Noto Serif TC',serif;}
+
+  /* ---------- 導覽列 ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,61,79,.94);backdrop-filter:blur(8px);
+    display:flex;flex-wrap:wrap;align-items:center;gap:.2rem;
+    padding:.55rem 1.2rem;
+  }
+  nav .brand{font-family:'Noto Serif TC',serif;color:var(--foam);font-weight:700;margin-right:auto;letter-spacing:.05em;font-size:1.02rem}
+  nav a{color:#dfeeec;text-decoration:none;font-size:.82rem;padding:.35rem .7rem;border-radius:20px;transition:.2s;white-space:nowrap}
+  nav a:hover{background:var(--teal);color:#fff}
+
+  /* ---------- 封面 ---------- */
+  header.hero{
+    position:relative;min-height:82vh;display:flex;flex-direction:column;justify-content:center;
+    padding:3rem 1.5rem;color:#fff;text-align:center;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 70% 10%, rgba(217,104,58,.35), transparent 55%),
+      linear-gradient(165deg, var(--ocean) 0%, var(--ocean-2) 45%, var(--teal) 100%);
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:0;opacity:.10;
+    background-image:radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px),radial-gradient(circle at 75% 65%, #fff 1px, transparent 1.5px);
+    background-size:46px 46px,60px 60px;
+  }
+  .hero .kicker{letter-spacing:.5em;font-size:.78rem;color:var(--foam);margin-bottom:1.3rem}
+  .hero h1{font-size:clamp(2.3rem,6vw,4.3rem);font-weight:900;line-height:1.15;text-shadow:0 4px 24px rgba(0,0,0,.35);position:relative;z-index:2}
+  .hero .sub{margin-top:1.4rem;font-size:clamp(1rem,2.2vw,1.25rem);font-weight:300;max-width:640px;margin-left:auto;margin-right:auto;position:relative;z-index:2}
+  .hero .tao{margin-top:1.6rem;font-family:'Noto Serif TC',serif;font-style:italic;color:var(--foam);position:relative;z-index:2}
+  .scroll-cue{margin-top:2.6rem;font-size:.8rem;color:var(--foam);position:relative;z-index:2;animation:bob 2s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ---------- 區塊通用 ---------- */
+  section{max-width:1040px;margin:0 auto;padding:4.2rem 1.4rem}
+  .section-tag{display:inline-block;font-size:.74rem;letter-spacing:.28em;color:var(--coral-deep);font-weight:700;margin-bottom:.6rem}
+  section h2{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--ocean);margin-bottom:.5rem;font-weight:900}
+  section h2 .en{display:block;font-family:'Noto Sans TC';font-size:.8rem;letter-spacing:.25em;color:var(--teal);font-weight:500;margin-top:.4rem}
+  .lead{font-size:1.05rem;color:#374a4d;max-width:720px;margin-bottom:2rem}
+  .divider{height:3px;width:60px;background:var(--coral);border-radius:3px;margin:.2rem 0 1.6rem}
+
+  /* ---------- 故事線步驟 ---------- */
+  .story{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+  .story .step{background:#fff;border:1px solid #e4dcc9;border-radius:14px;padding:1rem .9rem;text-align:center;position:relative}
+  .story .step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ocean);color:#fff;font-weight:700;font-size:.85rem;margin-bottom:.5rem}
+  .story .step strong{display:block;color:var(--ocean);font-family:'Noto Serif TC',serif;font-size:1rem}
+  .story .step span{font-size:.8rem;color:#5d6f72}
+
+  /* ---------- 植物翻卡（互動點1） ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+  .flip{perspective:1400px;height:430px;cursor:pointer}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(11,61,79,.16)}
+  .face.front{display:flex;flex-direction:column;justify-content:flex-end;color:#fff;padding:1.4rem}
+  .face.front.pingpo{background:linear-gradient(180deg,rgba(63,125,90,.15),rgba(16,38,44,.85)),linear-gradient(135deg,#4a7c4e,#2f5e3f)}
+  .face.front.fern{background:linear-gradient(180deg,rgba(29,138,158,.15),rgba(16,38,44,.85)),linear-gradient(135deg,#2c7d6e,#11586e)}
+  .face.front .badge{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:.25rem .7rem;border-radius:20px;font-size:.72rem;letter-spacing:.1em}
+  .face.front h3{font-size:1.6rem;font-weight:900}
+  .face.front em{font-style:italic;opacity:.85;font-size:.92rem;font-family:'Noto Serif TC'}
+  .face.front .flip-hint{margin-top:.6rem;font-size:.76rem;color:var(--foam)}
+  .face.back{transform:rotateY(180deg);background:#fff;padding:1.3rem;overflow-y:auto;border:1px solid #e4dcc9}
+  .face.back h4{color:var(--ocean);font-family:'Noto Serif TC';font-size:1.15rem;margin-bottom:.5rem}
+  .face.back table{width:100%;border-collapse:collapse;font-size:.78rem}
+  .face.back td{padding:.32rem .4rem;border-bottom:1px solid #eee;vertical-align:top}
+  .face.back td:first-child{color:var(--coral-deep);font-weight:700;width:38%;white-space:nowrap}
+
+  /* ---------- 部落地圖（互動點2） ---------- */
+  .map-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:start}
+  @media(max-width:760px){.map-wrap{grid-template-columns:1fr}}
+  .island{position:relative;background:linear-gradient(160deg,#11586e,#0b3d4f);border-radius:50% 50% 48% 52%/55% 52% 48% 45%;aspect-ratio:1/.9;box-shadow:inset 0 0 60px rgba(0,0,0,.3),0 16px 40px rgba(11,61,79,.25);border:6px solid var(--foam)}
+  .island::before{content:"蘭嶼 Pongso no Tao";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(191,227,224,.5);font-family:'Noto Serif TC';font-size:.9rem;text-align:center}
+  .tribe{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--coral);border:3px solid #fff;cursor:pointer;transform:translate(-50%,-50%);transition:.2s;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+  .tribe:hover,.tribe.active{background:var(--sand);transform:translate(-50%,-50%) scale(1.25)}
+  .tribe span{position:absolute;top:115%;left:50%;transform:translateX(-50%);font-size:.68rem;color:#fff;white-space:nowrap;text-shadow:0 1px 3px #000}
+  .tribe-info{background:#fff;border:1px solid #e4dcc9;border-radius:16px;padding:1.4rem;min-height:230px;box-shadow:0 10px 28px rgba(11,61,79,.1)}
+  .tribe-info h3{color:var(--ocean);font-family:'Noto Serif TC';font-size:1.35rem}
+  .tribe-info .tao-name{color:var(--teal);font-size:.85rem;letter-spacing:.08em;margin-bottom:.7rem}
+  .tribe-info p{font-size:.92rem;color:#3a4d50}
+  .tribe-info .placeholder{color:#9aa;font-style:italic}
+
+  /* ---------- 飛魚分類（互動點3） ---------- */
+  .fish-game{background:#fff;border:1px solid #e4dcc9;border-radius:18px;padding:1.6rem;box-shadow:0 10px 28px rgba(11,61,79,.08)}
+  .fish-pool{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0 1.4rem;min-height:54px}
+  .fish{padding:.5rem 1rem;border-radius:30px;background:var(--ocean);color:#fff;font-size:.88rem;cursor:pointer;transition:.2s;border:2px solid transparent}
+  .fish:hover{background:var(--teal)}
+  .fish.done{opacity:.35;pointer-events:none}
+  .bins{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+  @media(max-width:600px){.bins{grid-template-columns:1fr}}
+  .bin{border:2px dashed var(--sand-deep);border-radius:14px;padding:.9rem;min-height:120px;text-align:center;transition:.2s}
+  .bin h4{color:var(--coral-deep);font-family:'Noto Serif TC';margin-bottom:.3rem}
+  .bin small{color:#7a8a8c;display:block;margin-bottom:.6rem;font-size:.72rem}
+  .bin .drop{font-size:.8rem;color:var(--leaf);margin:.2rem 0}
+  .bin.glow{background:#f3f8e9;border-color:var(--leaf)}
+  .feedback{margin-top:1rem;font-size:.9rem;color:var(--ocean);min-height:1.4rem;font-weight:500}
+
+  /* ---------- 地下屋（互動點4） ---------- */
+  .house{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+  @media(max-width:720px){.house{grid-template-columns:1fr}}
+  .house-vis{position:relative;background:linear-gradient(180deg,#bfe3e0 0%,#bfe3e0 38%,#cdb98f 38%,#a07e4f 100%);border-radius:16px;aspect-ratio:4/3;overflow:hidden;border:1px solid #cdb98f}
+  .hp{position:absolute;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:.78rem;text-align:center;transition:.2s;border:2px solid rgba(255,255,255,.6)}
+  .hp:hover{filter:brightness(1.12);transform:scale(1.04)}
+  .hp.cool{top:8%;left:8%;width:30%;height:18%;background:#3f7d5a}     /* 涼亭 */
+  .hp.main{top:46%;left:30%;width:40%;height:42%;background:#7a4a2c}    /* 主屋(半穴) */
+  .hp.work{top:30%;right:6%;width:26%;height:24%;background:#a86a3a}    /* 工作房 */
+  .hp.boat{bottom:6%;left:6%;width:24%;height:22%;background:#11586e}   /* 船屋 */
+  .house-info{background:#fff;border:1px solid #e4dcc9;border-radius:16px;padding:1.4rem;min-height:200px}
+  .house-info h3{color:var(--ocean);font-family:'Noto Serif TC';font-size:1.3rem;margin-bottom:.5rem}
+  .house-info p{font-size:.92rem;color:#3a4d50}
+
+  /* ---------- 曆法時間軸 ---------- */
+  .timeline{position:relative;border-left:3px solid var(--sand-deep);margin-left:.6rem;padding-left:1.4rem}
+  .tl{margin-bottom:1.2rem;position:relative}
+  .tl::before{content:"";position:absolute;left:-1.78rem;top:.35rem;width:13px;height:13px;border-radius:50%;background:var(--coral);border:2px solid #fff}
+  .tl strong{color:var(--ocean);font-family:'Noto Serif TC'}
+  .tl span{font-size:.88rem;color:#4a5d60}
+
+  /* ---------- 頁尾 ---------- */
+  footer{background:var(--ocean);color:#cfe6e4;padding:2.6rem 1.4rem;text-align:center;margin-top:2rem}
+  footer .src{font-size:.74rem;color:#8db4b3;max-width:760px;margin:1rem auto 0;line-height:1.7}
+  .note{background:#fbf3e8;border:1px solid var(--sand-deep);border-left:5px solid var(--coral);border-radius:8px;padding:1rem 1.2rem;font-size:.88rem;color:#5a4a32;margin-top:1.4rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">人之島的記憶</span>
+  <a href="#intro">前言</a>
+  <a href="#flora">島嶼森林</a>
+  <a href="#tribes">六部落</a>
+  <a href="#fish">飛魚飲食</a>
+  <a href="#house">地下屋</a>
+  <a href="#calendar">歲時曆法</a>
+</nav>
+
+<header class="hero">
+  <div class="kicker">數位典藏策展 · 蘭嶼 LANYU</div>
+  <h1>人之島的記憶</h1>
+  <div class="sub">在黑潮環繞的島嶼上，植物、飛魚與達悟族人共同織就一套與自然共生的生活智慧。本展以兩種蘭嶼原生植物與三個達悟文化主題，重建「人之島」的自然與人文記憶。</div>
+  <div class="tao">Pongso no Tao ── 達悟語意為「人居住的島嶼」</div>
+  <div class="scroll-cue">↓ 向下展開觀展路徑</div>
+</header>
+
+<!-- 前言／故事線 -->
+<section id="intro">
+  <span class="section-tag">CURATORIAL STATEMENT</span>
+  <h2>策展故事線<span class="en">FROM THE FOREST TO THE SEA TO THE HOME</span></h2>
+  <div class="divider"></div>
+  <p class="lead">蘭嶼位於熱帶北緣，是南北植物的交會帶，也是達悟族世居之地。本展的觀展路徑模擬「從陸地走向海洋、再回到家屋」的生活動線：先認識島上的森林植物，再走進海洋恩賜的飛魚飲食，最後回到適應強風的傳統家屋與部落網絡。希望觀眾帶走的不只是知識，而是一種「人與島嶼互相成全」的感受。</p>
+  <div class="story">
+    <div class="step"><span class="n">1</span><strong>森林</strong><span>蘭嶼蘋婆・蘭嶼筆筒樹</span></div>
+    <div class="step"><span class="n">2</span><strong>部落</strong><span>六部落的網絡與自主</span></div>
+    <div class="step"><span class="n">3</span><strong>海洋</strong><span>飛魚飲食與食魚規範</span></div>
+    <div class="step"><span class="n">4</span><strong>家屋</strong><span>半穴居的防風智慧</span></div>
+    <div class="step"><span class="n">5</span><strong>歲時</strong><span>物候與飛魚曆法</span></div>
+  </div>
+</section>
+
+<!-- 植物翻卡 互動點 1 -->
+<section id="flora">
+  <span class="section-tag">INTERACTION ① ─ 翻卡看標本</span>
+  <h2>島嶼的森林<span class="en">ORCHID ISLAND ENDEMIC FLORA</span></h2>
+  <div class="divider"></div>
+  <p class="lead">點選卡片翻面，查看每件植物典藏品的後設資料。蘭嶼擁有 30 多種島上特有植物，這裡選出一種代表性原生喬木與一種稀有樹蕨。</p>
+  <div class="cards">
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="face front pingpo">
+          <div class="badge">原生喬木 · 可食</div>
+          <h3>蘭嶼蘋婆</h3>
+          <em>Sterculia ceramica</em>
+          <div class="flip-hint">↻ 點一下看後設資料</div>
+        </div>
+        <div class="face back">
+          <h4>蘭嶼蘋婆 後設資料</h4>
+          <table>
+            <tr><td>學名</td><td>Sterculia ceramica R. Brown</td></tr>
+            <tr><td>科屬</td><td>梧桐科（錦葵科）蘋婆屬</td></tr>
+            <tr><td>達悟語</td><td>rantak</td></tr>
+            <tr><td>分布</td><td>蘭嶼、綠島、菲律賓</td></tr>
+            <tr><td>型態</td><td>常綠喬木，一般 3～5 公尺，環境佳可達 15 公尺；單葉螺旋狀集生枝頂，葉面油亮</td></tr>
+            <tr><td>花果</td><td>雜性花、無花瓣，黃綠色萼片成鐘形；蓇葖果鐮刀狀，熟時由綠轉紅橙，內藏黑色種子</td></tr>
+            <tr><td>物候</td><td>花期約 3～4 月，果期約 5～7 月</td></tr>
+            <tr><td>用途</td><td>庭園景觀、海岸防風林；種子可食</td></tr>
+            <tr><td>別名</td><td>臺灣蘋婆、紅頭蘋婆、呂宋蘋婆</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="flip" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="face front fern">
+          <div class="badge">稀有樹蕨 · 1997 IUCN 列稀有</div>
+          <h3>蘭嶼筆筒樹</h3>
+          <em>Cyathea fenicis</em>
+          <div class="flip-hint">↻ 點一下看後設資料</div>
+        </div>
+        <div class="face back">
+          <h4>蘭嶼筆筒樹 後設資料</h4>
+          <table>
+            <tr><td>學名</td><td>Cyathea fenicis Copel.（同物異名 Alsophila fenicis）</td></tr>
+            <tr><td>科</td><td>桫欏科</td></tr>
+            <tr><td>分布</td><td>菲律賓、臺灣、蘭嶼；蘭嶼海拔約 200～550 公尺溪谷陰濕林</td></tr>
+            <tr><td>型態</td><td>樹蕨，莖直立約 1 公尺、徑約 6 公分（較常見筆筒樹小）；葉三回羽狀、長 1.5～2 公尺</td></tr>
+            <tr><td>特徵</td><td>最下方羽片常退化；葉柄具刺、棕至紫黑色，具兩型鱗片</td></tr>
+            <tr><td>保育</td><td>1997 年 IUCN 受威脅植物紅皮書列為稀有（rare），栽培紀錄極少</td></tr>
+            <tr><td>典藏意義</td><td>蘭嶼與菲律賓巴丹島共有的稀有種，見證島嶼生物地理連結</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 部落地圖 互動點 2 -->
+<section id="tribes">
+  <span class="section-tag">INTERACTION ② ─ 點選部落</span>
+  <h2>六部落的網絡<span class="en">SIX TRIBES OF LANYU</span></h2>
+  <div class="divider"></div>
+  <p class="lead">與多數臺灣原住民族不同，達悟族沒有大規模遷移，族人多在傳統領域內短距離移動。全島有六個部落，至今仍維持高度自主，公共事務以部落為主體運作。點選島上的標記，認識各部落。（位置為示意，非精確地圖）</p>
+  <div class="map-wrap">
+    <div class="island" id="island"></div>
+    <div class="tribe-info" id="tribeInfo">
+      <h3>點選島上的標記</h3>
+      <p class="placeholder">六個部落分別是椰油、漁人、紅頭、朗島、東清、野銀，其中椰油、紅頭、朗島、東清為四個行政村。各部落擁有不同的遷移歷史、神話與祭典。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 飛魚飲食 互動點 3 -->
+<section id="fish">
+  <span class="section-tag">INTERACTION ③ ─ 飛魚分類</span>
+  <h2>海洋的恩賜：飛魚飲食<span class="en">FLYING FISH FOODWAYS</span></h2>
+  <div class="divider"></div>
+  <p class="lead">飛魚是達悟文化的核心。族人將魚分為「女人魚、男人魚、老人魚」三類，背後是對長幼秩序與性別分工的尊重。試著把下面的魚點選分類，體會這套食魚規範。</p>
+  <div class="fish-game">
+    <div class="fish-pool" id="fishPool"></div>
+    <div class="bins">
+      <div class="bin" data-cat="oyod"><h4>女人魚 Oyod</h4><small>腥味淡、人人可食</small><div class="drops"></div></div>
+      <div class="bin" data-cat="rahet"><h4>男人魚 Rahet</h4><small>腥味較重</small><div class="drops"></div></div>
+      <div class="bin" data-cat="old"><h4>老人魚</h4><small>風味重、僅長者食用</small><div class="drops"></div></div>
+    </div>
+    <div class="feedback" id="fishFeedback">先點一條魚，再點它該去的分類框。</div>
+  </div>
+  <div class="note">食魚禁忌一例：家中存魚須先吃完才能吃飛魚；自己捕的魚只在部落內互贈，不送其他部落；飛魚須整條吃、不切碎；黑翅飛魚（mavaheng so panid）地位最尊，須獻給家中長者、且不可火烤。</div>
+</section>
+
+<!-- 地下屋 互動點 4 -->
+<section id="house">
+  <span class="section-tag">INTERACTION ④ ─ 點選構造</span>
+  <h2>人的居所：傳統地下屋<span class="en">SEMI-SUBTERRANEAN HOUSE</span></h2>
+  <div class="divider"></div>
+  <p class="lead">蘭嶼夏季烈日、冬季多風多雨且常有颱風。達悟族發展出半穴居「地下屋」，將主屋下沉於地面以避強風。一個家屋單元通常包含主屋、工作房、涼亭與放置拼板舟的船屋。點選下圖各構造認識其功能。野銀部落保留了全島最完整的半穴居聚落。</p>
+  <div class="house">
+    <div class="house-vis" id="houseVis">
+      <div class="hp cool" data-k="cool">涼亭</div>
+      <div class="hp main" data-k="main">主屋（半穴）</div>
+      <div class="hp work" data-k="work">工作房</div>
+      <div class="hp boat" data-k="boat">船屋</div>
+    </div>
+    <div class="house-info" id="houseInfo">
+      <h3>點選左圖的構造</h3>
+      <p>地下屋是達悟族因應蘭嶼多颱風氣候的居住智慧。提醒：傳統地下屋不可隨意進入，需由當地居民帶領參觀。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 歲時曆法 -->
+<section id="calendar">
+  <span class="section-tag">TIMELINE</span>
+  <h2>歲時與物候<span class="en">SEASONAL CALENDAR</span></h2>
+  <div class="divider"></div>
+  <p class="lead">把展品放回時間裡：植物的花果期與飛魚季的祭典，共同構成蘭嶼的歲時節奏。（月份為大致範圍）</p>
+  <div class="timeline">
+    <div class="tl"><strong>2–3 月　招魚祭</strong><br><span>飛魚季開端，部落男子由長老帶領到海邊召請飛魚，祈求豐收，之後開始夜間捕飛魚。</span></div>
+    <div class="tl"><strong>3–4 月　蘭嶼蘋婆花期</strong><br><span>蘋婆開出黃綠色鐘形花序，風調雨順則結實累累。</span></div>
+    <div class="tl"><strong>4–6 月　飛魚捕撈高峰</strong><br><span>飛魚隨黑潮抵達，成為重要蛋白質來源；此期間禁止潛水。</span></div>
+    <div class="tl"><strong>5–7 月　蘭嶼蘋婆果期</strong><br><span>蓇葖果由綠轉紅橙、開裂露出黑色種子。</span></div>
+    <div class="tl"><strong>中秋後　終食祭</strong><br><span>女子收芋頭、與飛魚共食，吃完或分裝剩餘魚乾，此後停止吃飛魚，象徵循環不息。</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="serif" style="font-size:1.2rem;color:#fff">人之島的記憶 ── 蘭嶼自然與達悟文化數位典藏</div>
+  <div style="margin-top:.5rem;font-size:.85rem">數位典藏管理期末策展 ｜ 國立臺中科技大學 資訊管理系</div>
+  <div class="src">
+    資料來源（摘要）：林務局臺灣樹木解說、臺北典藏植物園、國立自然科學博物館典藏、Wikipedia「Alsophila fenicis / 筆筒樹」、IUCN 1997 受威脅植物紅皮書、臺東縣蘭嶼鄉公所「印象蘭嶼」、蘭嶼部落文化基金會、微笑台灣與 PanSci 泛科學等公開報導。本頁為學生課程作業之數位策展雛形，圖示為示意性質，非精確地圖或寫實標本。
+  </div>
+</footer>
+
+<script>
+  /* 部落資料 */
+  const tribes={
+    yayo:{n:"椰油部落",tao:"Yayo",x:30,y:18,d:"蘭嶼行政中心與貨物進出主要門戶，商家林立、居住人口最多，是六部落中最熱鬧、生活機能最便利之處。"},
+    iratay:{n:"漁人部落",tao:"Iratay",x:22,y:55,d:"地勢平坦寬敞，蘭嶼機場所在地，是全島對外主要出入點。土地、耕地與漁場較小，但有獨特的殺飛魚刀法文化。"},
+    imorod:{n:"紅頭部落",tao:"Imorod",x:38,y:80,d:"蘭嶼舊名「紅頭嶼」即與此區紅頭岩相關；位於島嶼南側，為主要行政村之一。"},
+    iraraley:{n:"朗島部落",tao:"Iraraley",x:62,y:14,d:"分為上、下部落，傳統地下屋被現代建築環繞，呈現新舊並陳的生活面貌。"},
+    iranmeylek:{n:"東清部落",tao:"Iranmeylek",x:82,y:40,d:"位於東北岸，是臺灣第一道曙光照耀之地，傳說為天神下凡處；夏夜有東清市集。"},
+    ivalino:{n:"野銀部落",tao:"Ivalino",x:78,y:74,d:"保留全島最完整的傳統半穴居聚落，具世界級景觀；老人家多仍居於傳統地下屋。"}
+  };
+  const island=document.getElementById('island');
+  Object.entries(tribes).forEach(([k,t])=>{
+    const el=document.createElement('div');el.className='tribe';
+    el.style.left=t.x+'%';el.style.top=t.y+'%';
+    el.innerHTML='<span>'+t.n.replace('部落','')+'</span>';
+    el.onclick=()=>{
+      document.querySelectorAll('.tribe').forEach(x=>x.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('tribeInfo').innerHTML=
+        '<h3>'+t.n+'</h3><div class="tao-name">達悟語 '+t.tao+'</div><p>'+t.d+'</p>';
+    };
+    island.appendChild(el);
+  });
+
+  /* 飛魚分類 */
+  const fishes=[
+    {name:"白翅飛魚（女人尤可食）",cat:"oyod"},
+    {name:"一般淡腥小魚",cat:"oyod"},
+    {name:"腥味重的飛魚",cat:"rahet"},
+    {name:"紅翅飛魚",cat:"rahet"},
+    {name:"老人魚 Akmey",cat:"old"},
+    {name:"風味特重的大魚",cat:"old"}
+  ];
+  let selected=null;
+  const pool=document.getElementById('fishPool');
+  fishes.forEach((f,i)=>{
+    const el=document.createElement('div');el.className='fish';el.textContent=f.name;el.dataset.i=i;
+    el.onclick=()=>{
+      document.querySelectorAll('.fish').forEach(x=>x.style.borderColor='transparent');
+      selected=f;el._dom=el;el.style.borderColor='var(--coral)';window._selDom=el;
+      document.getElementById('fishFeedback').textContent='已選「'+f.name+'」，請點選它該歸屬的分類框。';
+    };
+    pool.appendChild(el);
+  });
+  document.querySelectorAll('.bin').forEach(b=>{
+    b.onclick=()=>{
+      if(!selected){document.getElementById('fishFeedback').textContent='請先點選上方一條魚。';return;}
+      const fb=document.getElementById('fishFeedback');
+      if(b.dataset.cat===selected.cat){
+        b.classList.add('glow');
+        b.querySelector('.drops').innerHTML+='<div class="drop">✓ '+selected.name+'</div>';
+        window._selDom.classList.add('done');
+        fb.textContent='分類正確！這條魚屬於「'+b.querySelector('h4').textContent+'」。';
+      }else{
+        fb.textContent='再想想看～這條魚的腥味或風味與該分類不符。';
+      }
+      selected=null;
+    };
+  });
+
+  /* 地下屋構造 */
+  const houseData={
+    main:{t:"主屋（半穴居）",d:"家屋核心，下沉於地面之下，僅露出屋頂。下沉設計能抵擋蘭嶼強烈的季風與颱風，冬暖夏涼。"},
+    work:{t:"工作房",d:"從事編織、修補漁具等日常工作的空間，通常較主屋略高，採光較好。"},
+    cool:{t:"涼亭（高台）",d:"架高的木造涼台，是乘涼、休憩與聚會聊天的重要社交空間，在炎熱多風的島上不可或缺。"},
+    boat:{t:"船屋",d:"存放與保護拼板舟（tatala）的空間。拼板舟是達悟族的海洋象徵，飛魚季期間女性不可碰觸船身。"}
+  };
+  document.querySelectorAll('.hp').forEach(p=>{
+    p.onclick=()=>{
+      const k=p.dataset.k;
+      document.getElementById('houseInfo').innerHTML='<h3>'+houseData[k].t+'</h3><p>'+houseData[k].d+'</p>';
+    };
+  });
+</script>
+</body>
+</html>
